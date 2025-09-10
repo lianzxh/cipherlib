@@ -17,7 +17,7 @@ class CipherManager():
         - Each manager tracks its own set of cipher objects.
         - Multiple instances of the same cipher can be created with different parameters.
         - Factory methods provide type hints and show constructor parameters on hover.
-        - Lightweight: only stores references to created ciphers.
+        - Only stores references to created ciphers.
     """
 
     #private list of ciphers created by manager

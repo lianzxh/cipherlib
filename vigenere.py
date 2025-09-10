@@ -58,15 +58,3 @@ class Vigenere(MappedCipher):
 
         return result
 
-
-def vigenere_encrypt(plaintext: str, key: str):
-    """
-    Quick one-off Vigenere encryption.
-    """
-    return Vigenere(key).encrypt(plaintext)
-
-def vigenere_decrypt(ciphertext: str, key: str):
-    """
-    Quick one-off Vigenere decryption.
-    """
-    return Vigenere(key).decrypt(ciphertext)

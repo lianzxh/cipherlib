@@ -39,15 +39,3 @@ class Atbash(MappedCipher):
             start = self.get_start(ch)
             result += chr(25 - (ch_idx) + start)
         return result  
-
-def atbash_encrypt(plaintext: str) -> str:
-    """
-    Functional Atbash encryption method.
-    """
-    return Atbash().encrypt(plaintext)
-
-def atbash_decrypt(ciphertext: str) -> str:
-    """
-    Functional Atbash decryption method.
-    """
-    return Atbash().decrypt(ciphertext)
