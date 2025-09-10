@@ -1,4 +1,4 @@
-from base import MappedCipher
+from .base import MappedCipher
 from math import gcd
 
 class Affine(MappedCipher):

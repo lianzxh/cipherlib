@@ -1,5 +1,5 @@
 #atbash.py
-from base import MappedCipher
+from .base import MappedCipher
 
 class Atbash(MappedCipher):
 
