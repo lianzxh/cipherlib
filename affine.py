@@ -1,7 +1,7 @@
-from .base import MappedCipher
+from .base import Cipher
 from math import gcd
 
-class Affine(MappedCipher):
+class Affine(Cipher):
     """
     Affine: Use modular arithmetic with both multiplication and addition for substitution.
     """

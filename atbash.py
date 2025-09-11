@@ -1,7 +1,8 @@
 #atbash.py
-from .base import MappedCipher
+from .base import Cipher
+from .utils import normalize, get_start
 
-class Atbash(MappedCipher):
+class Atbash(Cipher):
 
     def __init__(self):
         super().__init__()
@@ -14,12 +15,12 @@ class Atbash(MappedCipher):
 
         for ch in plaintext:
 
-            ch_idx = self.normalize(ch)
+            ch_idx = normalize(ch)
             if ch_idx is None:
                 result += ch
                 continue
 
-            start = self.get_start(ch)
+            start = get_start(ch)
             result += chr(25 - (ch_idx) + start)
         return result
 
@@ -31,11 +32,11 @@ class Atbash(MappedCipher):
 
         for ch in ciphertext:
 
-            ch_idx = self.normalize(ch)
+            ch_idx = normalize(ch)
             if ch_idx is None:
                 result += ch
                 continue
             
-            start = self.get_start(ch)
+            start = get_start(ch)
             result += chr(25 - (ch_idx) + start)
         return result  

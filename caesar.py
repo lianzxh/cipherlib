@@ -1,6 +1,8 @@
-from .base import MappedCipher
+from .base import Cipher
+from .utils import normalize, get_start
 
-class Caesar(MappedCipher):
+
+class Caesar(Cipher):
     """
     Caesar Cipher: shift letters by a fixed amount.
     """
@@ -15,13 +17,13 @@ class Caesar(MappedCipher):
         result = ""
 
         for ch in plaintext:
-            ch_idx = self.normalize(ch)
+            ch_idx = normalize(ch)
 
             if ch_idx is None:
                 result += ch
                 continue
 
-            start = self.get_start(ch)
+            start = get_start(ch)
             result += chr((ch_idx + self.key) % 26 + start)
 
         return result
@@ -33,13 +35,13 @@ class Caesar(MappedCipher):
         result = ""
 
         for ch in ciphertext:
-            ch_idx = self.normalize(ch)
+            ch_idx = normalize(ch)
             
             if ch_idx is None:
                 result += ch
                 continue
 
-            start = self.get_start(ch)
+            start = get_start(ch)
             result += chr((ch_idx - self.key) % 26 + start)
 
         return result

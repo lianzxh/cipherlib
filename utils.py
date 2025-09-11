@@ -2,6 +2,30 @@
 from typing import Optional
 from math import gcd
 
+def get_start(ch: str) -> Optional[int]:
+    """
+    Returns the ASCII code for the start of the alphabet corresponding to `ch`'s case:
+    - 'A' for uppercase letters
+    - 'a' for lowercase letters
+
+    Returns None if `ch` is not a letter.
+    """
+
+    if not ch.isalpha():
+        return None
+    return ord('A') if ch.isupper() else ord('a')
+
+
+def normalize(ch: str) -> Optional[int]:
+    """
+    Convert a letter to a 0-25 index.
+    Returns None for non-alphabetic characters.
+    """
+
+    start = get_start(ch)
+    if start is None:
+        return None
+    return ord(ch) - start
 
 
 def mod_inverse(a: int, m: int) -> int:
@@ -20,13 +44,5 @@ def mod_inverse(a: int, m: int) -> int:
     if a == 0:
         print("0 Remainder")
     
-    
-    
-
-
-
     return
 
-print(gcd(3, 7))
-print(7 // 3)
-print (7 % 3)

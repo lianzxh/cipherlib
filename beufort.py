@@ -1,12 +1,15 @@
-from .base import MappedCipher
+from .base import Cipher
+from .utils import normalize, get_start
 
-class Beufort(MappedCipher):
+class Beufort(Cipher):
     """
     Beaufort Cipher: a polyalphabetic cipher similar to Vigenere, 
     but encryption and decryption are reversed using the keyword.
     """
-    def __init__(self):
-        super().__init__()
+    def __init__(self, key: str):
+        if not key.isalpha():
+            raise ValueError("Key must contain only letters")
+        self.key = key
 
     def encrypt(self, plaintext: str) -> str:
         """
@@ -14,20 +17,20 @@ class Beufort(MappedCipher):
         """
         result = ""
         keylen = len(self.key)
-        key_idx = 0
+        key_idx = len(self.key) - 1
 
         for ch in plaintext:
 
-            ch_idx = self.normalize(ch)
+            ch_idx = normalize(ch)
             if ch_idx is None:
                 result += ch
                 continue
 
-            start = self.get_start(ch)
-            shift = self.normalize(self.key[key_idx])
+            start = get_start(ch)
+            shift = normalize(self.key[key_idx])
 
-            result += chr((ch_idx + shift) % 26 + start)
-            key_idx = (key_idx + 1) % keylen
+            result += chr((shift - ch_idx) % 26 + start)
+            key_idx = (key_idx - 1) % keylen
 
         return result
     
@@ -37,19 +40,19 @@ class Beufort(MappedCipher):
         """
         result = ""
         keylen = len(self.key)
-        key_idx = 0
+        key_idx = len(self.key) - 1
 
         for ch in ciphertext:
 
-            ch_idx = self.normalize(ch)
+            ch_idx = normalize(ch)
             if ch_idx is None:
                 result += ch
                 continue
 
-            start = self.get_start(ch)
-            shift = self.normalize(self.key[key_idx])
+            start = get_start(ch)
+            shift = normalize(self.key[key_idx])
 
-            result += chr((ch_idx - shift) % 26 + start)
-            key_idx = (key_idx + 1) % keylen
+            result += chr((shift + ch_idx) % 26 + start)
+            key_idx = (key_idx - 1) % keylen
 
         return result

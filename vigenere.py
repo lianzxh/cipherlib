@@ -1,6 +1,8 @@
-from .base import MappedCipher
+from .base import Cipher
+from .utils import normalize, get_start
 
-class Vigenere(MappedCipher):
+
+class Vigenere(Cipher):
     """
     Vigenere Cipher: shift letters using a repeating keyword.
     """
@@ -21,13 +23,13 @@ class Vigenere(MappedCipher):
 
         for ch in plaintext:
 
-            ch_idx = self.normalize(ch)
+            ch_idx = normalize(ch)
             if ch_idx is None:
                 result += ch
                 continue
 
-            start = self.get_start(ch)
-            shift = self.normalize(self.key[key_idx])
+            start = get_start(ch)
+            shift = normalize(self.key[key_idx])
 
             result += chr((ch_idx + shift) % 26 + start)
             key_idx = (key_idx + 1) % keylen
@@ -45,13 +47,13 @@ class Vigenere(MappedCipher):
 
         for ch in ciphertext:
 
-            ch_idx = self.normalize(ch)
+            ch_idx = normalize(ch)
             if ch_idx is None:
                 result += ch
                 continue
 
-            start = self.get_start(ch)
-            shift = self.normalize(self.key[key_idx])
+            start = get_start(ch)
+            shift = normalize(self.key[key_idx])
 
             result += chr((ch_idx - shift) % 26 + start)
             key_idx = (key_idx + 1) % keylen
