@@ -21,3 +21,22 @@ class Cipher(ABC):
         Abstract method to decrypt given ciphertext
         """
         pass
+
+class SymmetricCipher(Cipher):
+    """
+    Base class for ciphers where encryption and decryption are identical.
+    Subclasses just implement single formula `transform()`.
+    """
+
+    @abstractmethod
+    def transform(self, text: str) -> str:
+        """
+        Apply the single transformation (used for both encrypt/decrypt).
+        """
+        pass
+
+    def encrypt(self, plaintext: str, key: Optional[str]= None) -> str:
+        return self.transform(plaintext)
+
+    def decrypt(self, ciphertext: str, key: Optional[str] = None) -> str:
+        return self.transform(ciphertext)
